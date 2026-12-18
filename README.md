@@ -3,9 +3,10 @@ A repository with my full learning process for C++. Created for my own future re
 This repository has all of my little fun side projects in order to learn C++.
 
 **Completed projects (0):** 
-
+* Rock paper scissors game (December 17, 2026 - December 18, 2026)
+  
 **Projects in process (1):**
-* Rock paper scissors game (December 17, 2026 -?)
+* Login system
   
 **Future reference ideas (0):**
 * Fully functioning scientific calculator
