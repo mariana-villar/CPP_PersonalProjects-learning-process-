@@ -9,20 +9,19 @@ int main() {
     cout << "Welcome to the Rock, Paper, Scissors game!" << endl;
     cout << "Please enter your choice (rock, paper, or scissors): " << endl;
     string userChoice;
+    int userNumber;
     cin >> userChoice; 
     //Logic to check if the user input is valid and convert it to an integer
     if (userChoice == "rock" or userChoice == "paper" or userChoice == "scissors") {
         if (userChoice == "rock") {
-            userChoice = stoi("1");
+            userNumber = 1;
         } else if (userChoice == "paper") {
-            userChoice = stoi("2");
+            userNumber = 2;
         } else if (userChoice == "scissors") {
-            userChoice = stoi("3");
+            userNumber = 3;
         }
-        //Converts userChoice to an integer
-        userChoice = stoi(userChoice);
+        //Prints the user's choice
         cout << "You chose: " << userChoice << endl;
-
 
 
         //randomly generates the computer's choice
@@ -30,15 +29,43 @@ int main() {
         mt19937 gen(rd());
         uniform_int_distribution<> dis(1, 3);
         int computer_choice = dis(gen);
+        if (computer_choice == 1) {
+            cout << "Computer chose: rock" << endl;
+        }
+        else if (computer_choice == 2) {
+            cout << "Computer chose: paper" << endl;
+        }
+        else if (computer_choice == 3) {
+            cout << "Computer chose: scissors" << endl;
+        }
 
         //if the computer and the user have the same choice
-        if (computer_choice==userChoice) {
+        if (computer_choice==userNumber) {
             cout <<"it's a tie!!" << endl;
 
         }
+        else if (computer_choice==1 && userNumber==2) {
+            cout <<"You win!!" << endl;
+        }
+        else if (computer_choice==1 && userNumber==3) {
+            cout <<"Computer wins!!" << endl;
+        }
+        else if (computer_choice==2 && userNumber==1) {
+            cout <<"Computer wins!!" << endl;
+        }
+        else if (computer_choice==2 && userNumber==3) {
+            cout <<"You win!!" << endl;
+        }
+        else if (computer_choice==3 && userNumber==1) {
+            cout <<"You win!!" << endl;
+        }
+        else if (computer_choice==3 && userNumber==2) {
+            cout <<"Computer wins!!" << endl;
         
         }
-    else if (userChoice != "rock" && userChoice != "paper" && userChoice != "scissors") {
+    }
+    else {
         cout << "Invalid input. Please enter rock, paper, or scissors." << endl;
-
-    } 
+    }
+return 0;
+}
